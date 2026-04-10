@@ -3,57 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FF Rewards - Mi King</title>
+    <title>FF Diamond Hunter - Pro</title>
     <style>
-        body { background: #0b0b15; color: #fff; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; padding: 20px; }
-        .container { max-width: 500px; margin: auto; }
-        .stats-card { background: #1a1a2e; border: 2px solid #e91e63; border-radius: 15px; padding: 20px; margin-bottom: 20px; }
-        .btn { background: #e91e63; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin: 10px 0; }
-        .points { font-size: 2.5rem; color: #00f2ff; text-shadow: 0 0 10px #00f2ff; }
-        #user-info { margin-bottom: 20px; font-size: 0.9rem; color: #aaa; }
+        /* --- ESTILOS GENERALES --- */
+        body { 
+            background: #0b0b15; 
+            color: #fff; 
+            font-family: 'Segoe UI', sans-serif; 
+            text-align: center; 
+            margin: 0; 
+            padding: 0; 
+            overflow-x: hidden;
+        }
+
+        .container { 
+            max-width: 500px; 
+            margin: auto; 
+            padding: 20px;
+            padding-bottom: 100px; /* Espacio para la nav bar */
+        }
+
+        h1 { font-size: 1.5rem; text-shadow: 0 0 10px #e91e63; margin-bottom: 20px; }
+
+        /* --- TARJETAS Y BOTONES --- */
+        .stats-card { 
+            background: #1a1a2e; 
+            border: 2px solid #e91e63; 
+            border-radius: 15px; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 0 15px rgba(233, 30, 99, 0.2);
+        }
+
+        .points { 
+            font-size: 3rem; 
+            color: #00f2ff; 
+            text-shadow: 0 0 15px #00f2ff; 
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .btn { 
+            background: #e91e63; 
+            color: white; 
+            border: none; 
+            padding: 15px; 
+            border-radius: 10px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            width: 100%; 
+            margin: 10px 0;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .btn:disabled { background: #555; cursor: not-allowed; }
+        .btn:active { transform: scale(0.98); }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            background: #252545;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        /* --- NAVEGACIÓN INFERIOR --- */
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #16162a;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 2px solid #e91e63;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nav-item.active { color: #e91e63; }
+        .nav-item i { font-size: 1.2rem; margin-bottom: 5px; }
+
+        /* --- SECCIONES --- */
+        .section { display: none; animation: slideUp 0.3s ease-out; }
+        .section.active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #user-info { font-size: 0.9rem; color: #00f2ff; margin-bottom: 15px; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>💎 FF DIAMOND HUNTER 💎</h1>
-    
-    <div id="user-info">Cargando usuario...</div>
 
-    <div class="stats-card">
-        <p>TUS PUNTOS ACTUALES</p>
-        <div class="points" id="puntos-val">0</div>
-        <p>Meta: 5,000 pts</p>
+    <div id="sec-inicio" class="section active">
+        <h1>💎 DIAMOND HUNTER</h1>
+        <div id="user-info">Inicia sesión para empezar</div>
+
+        <div class="stats-card">
+            <p>TUS PUNTOS ACTUALES</p>
+            <div class="points" id="puntos-val">0</div>
+            <p style="color: #aaa;">Meta: 5,000 pts</p>
+        </div>
+
+        <button class="btn" id="btn-login" onclick="loginGoogle()">🔗 CONECTAR CON GOOGLE</button>
+        <button class="btn" id="btn-diario" onclick="sumarDiario()" style="background: #4caf50;" disabled>🎁 RECOLECTAR DIARIO (+50)</button>
     </div>
 
-    <button class="btn" onclick="loginGoogle()" id="btn-login">Conectar con Google</button>
-    <button class="btn" style="background:#4caf50" onclick="sumarPrueba()" id="btn-sumar" disabled>Prueba: Sumar +10 Puntos</button>
-</div>
-    
-    <div id="canje-container" class="stats-card" style="border-color: #ffcc00;">
-    <h3>🎁 CANJEAR DIAMANTES</h3>
-    <input type="text" id="id-freefire" placeholder="Ingresa tu ID de Free Fire" 
-           style="width:90%; padding:10px; margin-bottom:10px; border-radius:5px; border:none;">
-    
-    <select id="recompensa" style="width:95%; padding:10px; margin-bottom:10px; border-radius:5px;">
-        <option value="5000">100 Diamantes (5,000 pts)</option>
-        <option value="15000">310 Diamantes (15,000 pts)</option>
-        <option value="25000">520 Diamantes (25,000 pts)</option>
-    </select>
+    <div id="sec-juegos" class="section">
+        <h1>🎮 MINI JUEGOS</h1>
+        <p>Gana puntos extra respondiendo correctamente.</p>
+        
+        <button class="btn" id="btn-jugar" onclick="iniciarJuego()" disabled>🧠 JUGAR QUIZ FF (+20)</button>
 
-    <button class="btn" style="background:#ffcc00; color:#000" onclick="solicitarCanje()">
-        SOLICITAR RECARGA
-    </button>
-    <p id="msg-canje" style="font-size: 0.8rem;"></p>
-</div>
-    
-<div id="quiz-container" class="stats-card" style="display:none; border-color: #4caf50;">
-    <h3 id="pregunta">¿Cargando pregunta...?</h3>
-    <div id="opciones"></div>
-    <p id="resultado-quiz"></p>
+        <div id="quiz-container" class="stats-card" style="display:none; border-color: #4caf50;">
+            <h3 id="pregunta">Cargando...</h3>
+            <div id="opciones"></div>
+            <p id="resultado-quiz" style="font-weight: bold;"></p>
+        </div>
+    </div>
+
+    <div id="sec-tienda" class="section">
+        <h1>🎁 CANJE DE DIAMANTES</h1>
+        <div class="stats-card" style="border-color: #ffcc00;">
+            <p>Ingresa tu ID de Free Fire</p>
+            <input type="text" id="id-freefire" placeholder="Ej: 123456789">
+            
+            <p>Elige tu paquete</p>
+            <select id="recompensa">
+                <option value="5000">100 Diamantes (5,000 pts)</option>
+                <option value="15000">310 Diamantes (15,000 pts)</option>
+                <option value="25000">520 Diamantes (25,000 pts)</option>
+            </select>
+
+            <button class="btn" style="background: #ffcc00; color: #000;" onclick="solicitarCanje()">SOLICITAR RECARGA</button>
+        </div>
+        <p id="msg-canje" style="color: #ffcc00; font-size: 0.8rem;"></p>
+    </div>
+
 </div>
 
-<button class="btn" onclick="iniciarJuego()" id="btn-jugar" disabled>🎮 JUGAR QUIZ (+20 pts)</button>
+<div class="nav-bar">
+    <button class="nav-item active" onclick="verSeccion('sec-inicio', this)">🏠<br>Inicio</button>
+    <button class="nav-item" onclick="verSeccion('sec-juegos', this)">🎮<br>Juegos</button>
+    <button class="nav-item" onclick="verSeccion('sec-tienda', this)">💎<br>Tienda</button>
+</div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
@@ -66,7 +180,7 @@
     projectId: "ff-rewards-app",
     storageBucket: "ff-rewards-app.firebasestorage.app",
     messagingSenderId: "981615579604",
-    appId: "1:981615579604:web:ec7a86749f065605d98641" // Corregido
+    appId: "1:981615579604:web:ec7a86749f065605d98641"
   };
 
   const app = initializeApp(firebaseConfig);
@@ -76,22 +190,19 @@
 
   let usuarioActual = null;
 
-  // Hacemos las funciones globales para que el HTML las vea
+  // --- NAVEGACIÓN ---
+  window.verSeccion = (id, el) => {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  };
+
+  // --- AUTH ---
   window.loginGoogle = async () => {
     try {
         await signInWithPopup(auth, provider);
-    } catch (error) {
-        alert("Error al loguear: " + error.message);
-    }
-  };
-
-  window.sumarPrueba = async (puntosExtra = 10) => {
-    if (usuarioActual) {
-        const userRef = doc(db, "usuarios", usuarioActual.uid);
-        await updateDoc(userRef, { puntos: increment(puntosExtra) });
-        const p = document.getElementById('puntos-val');
-        p.innerText = parseInt(p.innerText) + puntosExtra;
-    }
+    } catch (e) { alert("Error: " + e.message); }
   };
 
   onAuthStateChanged(auth, async (user) => {
@@ -99,79 +210,122 @@
         usuarioActual = user;
         document.getElementById('user-info').innerText = `Hola, ${user.displayName}`;
         document.getElementById('btn-login').style.display = 'none';
-        document.getElementById('btn-sumar').disabled = false;
-        document.getElementById('btn-jugar').disabled = false; // Desbloquea el Quiz
-        
+        document.getElementById('btn-diario').disabled = false;
+        document.getElementById('btn-jugar').disabled = false;
+
         const userRef = doc(db, "usuarios", user.uid);
         const userSnap = await getDoc(userRef);
 
         if (!userSnap.exists()) {
-            await setDoc(userRef, { nombre: user.displayName, puntos: 0, idFF: "" });
+            await setDoc(userRef, { nombre: user.displayName, puntos: 0, ultimaReclamacion: "" });
         } else {
-            document.getElementById('puntos-val').innerText = userSnap.data().puntos;
+            document.getElementById('puntos-val').innerText = userSnap.data().puntos || 0;
         }
     }
   });
 
-    
-    
-  // LÓGICA DEL JUEGO (Sacada a window para que funcione el onclick)
-  const preguntas = [
-    { q: "¿Cuál es el personaje que aumenta la velocidad de curación?", a: ["Alok", "Maxim", "Olivia", "K"], c: 2 },
-    { q: "¿Qué arma usa munición AR?", a: ["MP40", "AK47", "M1887", "UMPs"], c: 1 },
-    { q: "¿Cuál es el mapa más clásico de Free Fire?", a: ["Kalahari", "Purgatorio", "Bermuda", "Alpes"], c: 2 },
-    { q: "¿Qué objeto te permite volar por el mapa?", a: ["Tirolina", "Lanzadera", "Sartén", "Caja de loot"], c: 1 }
-  ];
+  // --- PUNTOS DIARIOS ---
+  window.sumarDiario = async () => {
+    if (!usuarioActual) return;
+    const hoy = new Date().toDateString();
+    const userRef = doc(db, "usuarios", usuarioActual.uid);
+    const userSnap = await getDoc(userRef);
 
-  let preguntaActual = 0;
+    if (userSnap.data().ultimaReclamacion === hoy) {
+        alert("Ya reclamaste tu premio de hoy. ¡Vuelve mañana crack!");
+        return;
+    }
+
+    // SIMULACIÓN ANUNCIO
+    alert("Cargando anuncio premiado... (Aquí iría tu Adsterra)");
+    window.open("https://google.com", "_blank"); 
+
+    await updateDoc(userRef, {
+        puntos: increment(50),
+        ultimaReclamacion: hoy
+    });
+    actualizarUI(50);
+    alert("¡Sumaste 50 puntos!");
+  };
+
+  function actualizarUI(cant) {
+    const p = document.getElementById('puntos-val');
+    p.innerText = parseInt(p.innerText) + cant;
+  }
+
+  // --- LÓGICA DEL QUIZ ---
+  const preguntas = [
+    { q: "¿Qué arma usa balas AR?", a: ["MP40", "AK47", "M1887"], c: 1 },
+    { q: "¿Cómo se llama el mapa de nieve?", a: ["Bermuda", "Kalahari", "Alpes"], c: 2 },
+    { q: "¿Cuál es el rango más alto?", a: ["Diamante", "Heroico", "Gran Maestro"], c: 2 }
+  ];
+  let pActual = 0;
 
   window.iniciarJuego = () => {
-      document.getElementById('quiz-container').style.display = 'block';
-      document.getElementById('btn-jugar').style.display = 'none';
-      mostrarPregunta();
+    document.getElementById('quiz-container').style.display = 'block';
+    document.getElementById('btn-jugar').style.display = 'none';
+    mostrarPregunta();
   };
 
   function mostrarPregunta() {
-      const item = preguntas[preguntaActual];
-      document.getElementById('pregunta').innerText = item.q;
-      const divOpciones = document.getElementById('opciones');
-      divOpciones.innerHTML = '';
-
-      item.a.forEach((opcion, index) => {
-          const boton = document.createElement('button');
-          boton.innerText = opcion;
-          boton.className = 'btn';
-          boton.style.background = '#333';
-          boton.onclick = () => verificarRespuesta(index);
-          divOpciones.appendChild(boton);
-      });
+    const item = preguntas[pActual];
+    document.getElementById('pregunta').innerText = item.q;
+    const div = document.getElementById('opciones');
+    div.innerHTML = '';
+    item.a.forEach((op, i) => {
+        const b = document.createElement('button');
+        b.innerText = op;
+        b.className = 'btn';
+        b.style.background = '#252545';
+        b.onclick = () => responder(i);
+        div.appendChild(b);
+    });
   }
 
-  async function verificarRespuesta(index) {
-      const item = preguntas[preguntaActual];
-      const resTxt = document.getElementById('resultado-quiz');
-
-      if (index === item.c) {
-          resTxt.innerText = "¡CORRECTO! +20 puntos";
-          resTxt.style.color = "#4caf50";
-          await window.sumarPrueba(20); 
-      } else {
-          resTxt.innerText = "Error... intenta la próxima.";
-          resTxt.style.color = "#ff4500";
-      }
-
-      setTimeout(() => {
-          preguntaActual++;
-          if (preguntaActual < preguntas.length) {
-              resTxt.innerText = "";
-              mostrarPregunta();
-          } else {
-              resTxt.innerText = "¡Completaste el quiz de hoy!";
-              document.getElementById('opciones').innerHTML = '';
-              preguntaActual = 0;
-          }
-      }, 2000);
+  async function responder(i) {
+    const item = preguntas[pActual];
+    const res = document.getElementById('resultado-quiz');
+    if (i === item.c) {
+        res.innerText = "¡CORRECTO! +20";
+        res.style.color = "#4caf50";
+        await updateDoc(doc(db, "usuarios", usuarioActual.uid), { puntos: increment(20) });
+        actualizarUI(20);
+    } else {
+        res.innerText = "INCORRECTO";
+        res.style.color = "#ff4500";
+    }
+    setTimeout(() => {
+        pActual++;
+        if (pActual < preguntas.length) { res.innerText = ""; mostrarPregunta(); }
+        else { 
+            document.getElementById('quiz-container').innerHTML = "<h3>¡Quiz terminado!</h3><p>Vuelve pronto por más.</p>"; 
+        }
+    }, 2000);
   }
+
+  // --- LÓGICA DE CANJE ---
+  window.solicitarCanje = async () => {
+    const idFF = document.getElementById('id-freefire').value;
+    const ptsMeta = parseInt(document.getElementById('recompensa').value);
+    const ptsTengo = parseInt(document.getElementById('puntos-val').innerText);
+
+    if (idFF.length < 5) return alert("ID no válido");
+    if (ptsTengo < ptsMeta) return alert("No tienes puntos suficientes");
+
+    try {
+        await setDoc(doc(db, "solicitudes", `${usuarioActual.uid}_${Date.now()}`), {
+            nombre: usuarioActual.displayName,
+            idFF: idFF,
+            puntos: ptsMeta,
+            fecha: new Date().toLocaleString(),
+            estado: "pendiente"
+        });
+        await updateDoc(doc(db, "usuarios", usuarioActual.uid), { puntos: increment(-ptsMeta) });
+        document.getElementById('puntos-val').innerText = ptsTengo - ptsMeta;
+        alert("✅ Solicitud enviada con éxito.");
+    } catch (e) { alert("Error: " + e.message); }
+  };
 </script>
+
 </body>
 </html>
