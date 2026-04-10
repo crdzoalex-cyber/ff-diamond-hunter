@@ -30,7 +30,22 @@
     <button class="btn" style="background:#4caf50" onclick="sumarPrueba()" id="btn-sumar" disabled>Prueba: Sumar +10 Puntos</button>
 </div>
     
+    <div id="canje-container" class="stats-card" style="border-color: #ffcc00;">
+    <h3>🎁 CANJEAR DIAMANTES</h3>
+    <input type="text" id="id-freefire" placeholder="Ingresa tu ID de Free Fire" 
+           style="width:90%; padding:10px; margin-bottom:10px; border-radius:5px; border:none;">
     
+    <select id="recompensa" style="width:95%; padding:10px; margin-bottom:10px; border-radius:5px;">
+        <option value="5000">100 Diamantes (5,000 pts)</option>
+        <option value="15000">310 Diamantes (15,000 pts)</option>
+        <option value="25000">520 Diamantes (25,000 pts)</option>
+    </select>
+
+    <button class="btn" style="background:#ffcc00; color:#000" onclick="solicitarCanje()">
+        SOLICITAR RECARGA
+    </button>
+    <p id="msg-canje" style="font-size: 0.8rem;"></p>
+</div>
     
 <div id="quiz-container" class="stats-card" style="display:none; border-color: #4caf50;">
     <h3 id="pregunta">¿Cargando pregunta...?</h3>
@@ -98,6 +113,8 @@
     }
   });
 
+    
+    
   // LÓGICA DEL JUEGO (Sacada a window para que funcione el onclick)
   const preguntas = [
     { q: "¿Cuál es el personaje que aumenta la velocidad de curación?", a: ["Alok", "Maxim", "Olivia", "K"], c: 2 },
