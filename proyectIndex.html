@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Rewards - Mi King</title>
+    <style>
+        body { background: #0b0b15; color: #fff; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; padding: 20px; }
+        .container { max-width: 500px; margin: auto; }
+        .stats-card { background: #1a1a2e; border: 2px solid #e91e63; border-radius: 15px; padding: 20px; margin-bottom: 20px; }
+        .btn { background: #e91e63; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin: 10px 0; }
+        .points { font-size: 2.5rem; color: #00f2ff; text-shadow: 0 0 10px #00f2ff; }
+        #user-info { margin-bottom: 20px; font-size: 0.9rem; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💎 FF DIAMOND HUNTER 💎</h1>
+    
+    <div id="user-info">Cargando usuario...</div>
+
+    <div class="stats-card">
+        <p>TUS PUNTOS ACTUALES</p>
+        <div class="points" id="puntos-val">0</div>
+        <p>Meta: 5,000 pts</p>
+    </div>
+
+    <button class="btn" onclick="loginGoogle()" id="btn-login">Conectar con Google</button>
+    <button class="btn" style="background:#4caf50" onclick="sumarPrueba()" id="btn-sumar" disabled>Prueba: Sumar +10 Puntos</button>
+</div>
+    
+    
+    
+<div id="quiz-container" class="stats-card" style="display:none; border-color: #4caf50;">
+    <h3 id="pregunta">¿Cargando pregunta...?</h3>
+    <div id="opciones"></div>
+    <p id="resultado-quiz"></p>
+</div>
+
+<button class="btn" onclick="iniciarJuego()" id="btn-jugar" disabled>🎮 JUGAR QUIZ (+20 pts)</button>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+  import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCzZTtVLL1oJTMrBygr9-e6A-R8uDc6L1I",
+    authDomain: "ff-rewards-app.firebaseapp.com",
+    projectId: "ff-rewards-app",
+    storageBucket: "ff-rewards-app.firebasestorage.app",
+    messagingSenderId: "981615579604",
+    appId: "1:981615579604:web:ec7a86749f065605d98641" // Corregido
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  let usuarioActual = null;
+
+  // Hacemos las funciones globales para que el HTML las vea
+  window.loginGoogle = async () => {
+    try {
+        await signInWithPopup(auth, provider);
+    } catch (error) {
+        alert("Error al loguear: " + error.message);
+    }
+  };
+
+  window.sumarPrueba = async (puntosExtra = 10) => {
+    if (usuarioActual) {
+        const userRef = doc(db, "usuarios", usuarioActual.uid);
+        await updateDoc(userRef, { puntos: increment(puntosExtra) });
+        const p = document.getElementById('puntos-val');
+        p.innerText = parseInt(p.innerText) + puntosExtra;
+    }
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+        usuarioActual = user;
+        document.getElementById('user-info').innerText = `Hola, ${user.displayName}`;
+        document.getElementById('btn-login').style.display = 'none';
+        document.getElementById('btn-sumar').disabled = false;
+        document.getElementById('btn-jugar').disabled = false; // Desbloquea el Quiz
+        
+        const userRef = doc(db, "usuarios", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+            await setDoc(userRef, { nombre: user.displayName, puntos: 0, idFF: "" });
+        } else {
+            document.getElementById('puntos-val').innerText = userSnap.data().puntos;
+        }
+    }
+  });
+
+  // LÓGICA DEL JUEGO (Sacada a window para que funcione el onclick)
+  const preguntas = [
+    { q: "¿Cuál es el personaje que aumenta la velocidad de curación?", a: ["Alok", "Maxim", "Olivia", "K"], c: 2 },
+    { q: "¿Qué arma usa munición AR?", a: ["MP40", "AK47", "M1887", "UMPs"], c: 1 },
+    { q: "¿Cuál es el mapa más clásico de Free Fire?", a: ["Kalahari", "Purgatorio", "Bermuda", "Alpes"], c: 2 },
+    { q: "¿Qué objeto te permite volar por el mapa?", a: ["Tirolina", "Lanzadera", "Sartén", "Caja de loot"], c: 1 }
+  ];
+
+  let preguntaActual = 0;
+
+  window.iniciarJuego = () => {
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('btn-jugar').style.display = 'none';
+      mostrarPregunta();
+  };
+
+  function mostrarPregunta() {
+      const item = preguntas[preguntaActual];
+      document.getElementById('pregunta').innerText = item.q;
+      const divOpciones = document.getElementById('opciones');
+      divOpciones.innerHTML = '';
+
+      item.a.forEach((opcion, index) => {
+          const boton = document.createElement('button');
+          boton.innerText = opcion;
+          boton.className = 'btn';
+          boton.style.background = '#333';
+          boton.onclick = () => verificarRespuesta(index);
+          divOpciones.appendChild(boton);
+      });
+  }
+
+  async function verificarRespuesta(index) {
+      const item = preguntas[preguntaActual];
+      const resTxt = document.getElementById('resultado-quiz');
+
+      if (index === item.c) {
+          resTxt.innerText = "¡CORRECTO! +20 puntos";
+          resTxt.style.color = "#4caf50";
+          await window.sumarPrueba(20); 
+      } else {
+          resTxt.innerText = "Error... intenta la próxima.";
+          resTxt.style.color = "#ff4500";
+      }
+
+      setTimeout(() => {
+          preguntaActual++;
+          if (preguntaActual < preguntas.length) {
+              resTxt.innerText = "";
+              mostrarPregunta();
+          } else {
+              resTxt.innerText = "¡Completaste el quiz de hoy!";
+              document.getElementById('opciones').innerHTML = '';
+              preguntaActual = 0;
+          }
+      }, 2000);
+  }
+</script>
+</body>
+</html>
