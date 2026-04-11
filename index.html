@@ -6,136 +6,40 @@
     <title>FF Diamond Hunter - Pro</title>
     <style>
         /* --- ESTILOS GENERALES --- */
-        body { 
-            background: #0b0b15; 
-            color: #fff; 
-            font-family: 'Segoe UI', sans-serif; 
-            text-align: center; 
-            margin: 0; 
-            padding: 0; 
-            overflow-x: hidden;
-        }
-
-        .container { 
-            max-width: 500px; 
-            margin: auto; 
-            padding: 20px;
-            padding-bottom: 100px; /* Espacio para la nav bar */
-        }
-
+        body { background: #0b0b15; color: #fff; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; padding: 0; overflow-x: hidden; }
+        .container { max-width: 500px; margin: auto; padding: 20px; padding-bottom: 100px; }
         h1 { font-size: 1.5rem; text-shadow: 0 0 10px #e91e63; margin-bottom: 20px; }
-
-        /* --- TARJETAS Y BOTONES --- */
-        .stats-card { 
-            background: #1a1a2e; 
-            border: 2px solid #e91e63; 
-            border-radius: 15px; 
-            padding: 20px; 
-            margin-bottom: 20px; 
-            box-shadow: 0 0 15px rgba(233, 30, 99, 0.2);
-        }
-
-        .points { 
-            font-size: 3rem; 
-            color: #00f2ff; 
-            text-shadow: 0 0 15px #00f2ff; 
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        .btn { 
-            background: #e91e63; 
-            color: white; 
-            border: none; 
-            padding: 15px; 
-            border-radius: 10px; 
-            font-weight: bold; 
-            cursor: pointer; 
-            width: 100%; 
-            margin: 10px 0;
-            font-size: 1rem;
-            transition: 0.3s;
-        }
-
+        .stats-card { background: #1a1a2e; border: 2px solid #e91e63; border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 0 15px rgba(233, 30, 99, 0.2); }
+        .points { font-size: 3rem; color: #00f2ff; text-shadow: 0 0 15px #00f2ff; font-weight: bold; margin: 10px 0; }
+        .btn { background: #e91e63; color: white; border: none; padding: 15px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%; margin: 10px 0; font-size: 1rem; transition: 0.3s; }
         .btn:disabled { background: #555; cursor: not-allowed; }
-        .btn:active { transform: scale(0.98); }
-
-        input, select {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border: none;
-            background: #252545;
-            color: white;
-            box-sizing: border-box;
-        }
-
-        /* --- NAVEGACIÓN INFERIOR --- */
-        .nav-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: #16162a;
-            display: flex;
-            justify-content: space-around;
-            padding: 15px 0;
-            border-top: 2px solid #e91e63;
-            z-index: 1000;
-        }
-
-        .nav-item {
-            background: none;
-            border: none;
-            color: #aaa;
-            font-size: 0.8rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; background: #252545; color: white; box-sizing: border-box; }
+        .nav-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #16162a; display: flex; justify-content: space-around; padding: 15px 0; border-top: 2px solid #e91e63; z-index: 1000; }
+        .nav-item { background: none; border: none; color: #aaa; font-size: 0.8rem; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
         .nav-item.active { color: #e91e63; }
-        .nav-item i { font-size: 1.2rem; margin-bottom: 5px; }
-
-        /* --- SECCIONES --- */
         .section { display: none; animation: slideUp 0.3s ease-out; }
         .section.active { display: block; }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         #user-info { font-size: 0.9rem; color: #00f2ff; margin-bottom: 15px; }
     </style>
 </head>
 <body>
 
 <div class="container">
-
     <div id="sec-inicio" class="section active">
         <h1>💎 DIAMOND HUNTER</h1>
-        <div id="user-info">Inicia sesión para empezar</div>
-
+        <div id="user-info">Iniciando sesión...</div>
         <div class="stats-card">
             <p>TUS PUNTOS ACTUALES</p>
             <div class="points" id="puntos-val">0</div>
-            <p style="color: #aaa;">Meta: 5,000 pts</p>
         </div>
-
-        <button class="btn" id="btn-login" onclick="loginGoogle()">🔗 CONECTAR CON GOOGLE</button>
+        <button class="btn" id="btn-login" onclick="loginGoogle()" style="display:none;">🔗 CONECTAR CON GOOGLE</button>
         <button class="btn" id="btn-diario" onclick="sumarDiario()" style="background: #4caf50;" disabled>🎁 RECOLECTAR DIARIO (+50)</button>
     </div>
 
     <div id="sec-juegos" class="section">
         <h1>🎮 MINI JUEGOS</h1>
-        <p>Gana puntos extra respondiendo correctamente.</p>
-        
         <button class="btn" id="btn-jugar" onclick="iniciarJuego()" disabled>🧠 JUGAR QUIZ FF (+20)</button>
-
         <div id="quiz-container" class="stats-card" style="display:none; border-color: #4caf50;">
             <h3 id="pregunta">Cargando...</h3>
             <div id="opciones"></div>
@@ -144,34 +48,27 @@
     </div>
 
     <div id="sec-tienda" class="section">
-        <h1>🎁 CANJE DE DIAMANTES</h1>
+        <h1>🎁 CANJE</h1>
         <div class="stats-card" style="border-color: #ffcc00;">
-            <p>Ingresa tu ID de Free Fire</p>
-            <input type="text" id="id-freefire" placeholder="Ej: 123456789">
-            
-            <p>Elige tu paquete</p>
+            <input type="text" id="id-freefire" placeholder="Tu ID de FF">
             <select id="recompensa">
                 <option value="5000">100 Diamantes (5,000 pts)</option>
                 <option value="15000">310 Diamantes (15,000 pts)</option>
-                <option value="25000">520 Diamantes (25,000 pts)</option>
             </select>
-
-            <button class="btn" style="background: #ffcc00; color: #000;" onclick="solicitarCanje()">SOLICITAR RECARGA</button>
+            <button class="btn" style="background: #ffcc00; color: #000;" onclick="solicitarCanje()">SOLICITAR</button>
         </div>
-        <p id="msg-canje" style="color: #ffcc00; font-size: 0.8rem;"></p>
     </div>
-
 </div>
 
 <div class="nav-bar">
-    <button class="nav-item active" onclick="verSeccion('sec-inicio', this)">🏠<br>Inicio</button>
-    <button class="nav-item" onclick="verSeccion('sec-juegos', this)">🎮<br>Juegos</button>
-    <button class="nav-item" onclick="verSeccion('sec-tienda', this)">💎<br>Tienda</button>
+    <button class="nav-item active" onclick="verSeccion('sec-inicio', this)">🏠 Inicio</button>
+    <button class="nav-item" onclick="verSeccion('sec-juegos', this)">🎮 Juegos</button>
+    <button class="nav-item" onclick="verSeccion('sec-tienda', this)">💎 Tienda</button>
 </div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
-  import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+  import { getAuth, signInWithRedirect, getRedirectResult, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -190,6 +87,41 @@
 
   let usuarioActual = null;
 
+  // --- LOGIN CON REDIRECCIÓN (Para Apps) ---
+  window.loginGoogle = () => {
+    signInWithRedirect(auth, provider);
+  };
+
+  // Manejar el retorno del login
+  getRedirectResult(auth).catch((e) => {
+    if(e.code === 'auth/closed-by-user') return;
+    alert("Error de login: " + e.message);
+  });
+
+  onAuthStateChanged(auth, async (user) => {
+    const infoDiv = document.getElementById('user-info');
+    const loginBtn = document.getElementById('btn-login');
+
+    if (user) {
+        usuarioActual = user;
+        infoDiv.innerText = `Hola, ${user.displayName}`;
+        loginBtn.style.display = 'none';
+        document.getElementById('btn-diario').disabled = false;
+        document.getElementById('btn-jugar').disabled = false;
+
+        const userRef = doc(db, "usuarios", user.uid);
+        const userSnap = await getDoc(userRef);
+        if (!userSnap.exists()) {
+            await setDoc(userRef, { nombre: user.displayName, puntos: 0, ultimaReclamacion: "" });
+        } else {
+            document.getElementById('puntos-val').innerText = userSnap.data().puntos || 0;
+        }
+    } else {
+        infoDiv.innerText = "Inicia sesión para empezar";
+        loginBtn.style.display = 'block';
+    }
+  });
+
   // --- NAVEGACIÓN ---
   window.verSeccion = (id, el) => {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -198,140 +130,61 @@
     el.classList.add('active');
   };
 
-  // --- AUTH ---
-  window.loginGoogle = async () => {
-    try {
-        await signInWithPopup(auth, provider);
-    } catch (e) { alert("Error: " + e.message); }
-  };
-
-  onAuthStateChanged(auth, async (user) => {
-    if (user) {
-        usuarioActual = user;
-        document.getElementById('user-info').innerText = `Hola, ${user.displayName}`;
-        document.getElementById('btn-login').style.display = 'none';
-        document.getElementById('btn-diario').disabled = false;
-        document.getElementById('btn-jugar').disabled = false;
-
-        const userRef = doc(db, "usuarios", user.uid);
-        const userSnap = await getDoc(userRef);
-
-        if (!userSnap.exists()) {
-            await setDoc(userRef, { nombre: user.displayName, puntos: 0, ultimaReclamacion: "" });
-        } else {
-            document.getElementById('puntos-val').innerText = userSnap.data().puntos || 0;
-        }
-    }
-  });
-
   // --- PUNTOS DIARIOS ---
   window.sumarDiario = async () => {
     if (!usuarioActual) return;
-
-    // 1. DISPARAMOS EL ANUNCIO PRIMERO (Sin esperas)
-    const anuncio = window.open("https://www.profitablecpmratenetwork.com/repcurzwg?key=a632851e9916c97f5ff8f1eafb1e6756", "_blank");
-    
-    // Si el anuncio fue bloqueado silenciosamente, intentamos avisar
-    if(!anuncio || anuncio.closed || typeof anuncio.closed=='undefined') { 
-        alert("Por favor, permite las ventanas emergentes para recibir tus puntos.");
-    }
-
     const hoy = new Date().toDateString();
     const userRef = doc(db, "usuarios", usuarioActual.uid);
     const userSnap = await getDoc(userRef);
 
     if (userSnap.data().ultimaReclamacion === hoy) {
-        alert("Ya reclamaste tu premio de hoy. ¡Vuelve mañana crack!");
+        alert("¡Ya reclamaste hoy, crack!");
         return;
     }
 
-    // 2. LUEGO HACEMOS LA LÓGICA DE FIREBASE
-    await updateDoc(userRef, {
-        puntos: increment(50),
-        ultimaReclamacion: hoy
-    });
-    actualizarUI(50);
-    alert("¡Anuncio procesado! Sumaste 50 puntos.");
+    // DISPARAR ANUNCIO PRIMERO
+    window.open("https://www.profitablecpmratenetwork.com/repcurzwg?key=a632851e9916c97f5ff8f1eafb1e6756", "_blank"); 
+    
+    await updateDoc(userRef, { puntos: increment(50), ultimaReclamacion: hoy });
+    document.getElementById('puntos-val').innerText = parseInt(document.getElementById('puntos-val').innerText) + 50;
+    alert("¡Sumaste 50 puntos!");
   };
 
-  function actualizarUI(cant) {
-    const p = document.getElementById('puntos-val');
-    p.innerText = parseInt(p.innerText) + cant;
-  }
-
-  // --- LÓGICA DEL QUIZ ---
-  const preguntas = [
-    { q: "¿Qué arma usa balas AR?", a: ["MP40", "AK47", "M1887"], c: 1 },
-    { q: "¿Cómo se llama el mapa de nieve?", a: ["Bermuda", "Kalahari", "Alpes"], c: 2 },
-    { q: "¿Cuál es el rango más alto?", a: ["Diamante", "Heroico", "Gran Maestro"], c: 2 }
-  ];
-  let pActual = 0;
-
+  // --- QUIZ ---
+  const preguntas = [{ q: "¿Arma AR?", a: ["MP40", "AK47", "SVD"], c: 1 }];
   window.iniciarJuego = () => {
     document.getElementById('quiz-container').style.display = 'block';
-    document.getElementById('btn-jugar').style.display = 'none';
-    mostrarPregunta();
-  };
-
-  function mostrarPregunta() {
-    const item = preguntas[pActual];
-    document.getElementById('pregunta').innerText = item.q;
+    document.getElementById('pregunta').innerText = preguntas[0].q;
     const div = document.getElementById('opciones');
     div.innerHTML = '';
-    item.a.forEach((op, i) => {
+    preguntas[0].a.forEach((op, i) => {
         const b = document.createElement('button');
-        b.innerText = op;
-        b.className = 'btn';
-        b.style.background = '#252545';
-        b.onclick = () => responder(i);
+        b.innerText = op; b.className = 'btn'; b.style.background = '#252545';
+        b.onclick = async () => {
+            if(i === preguntas[0].c) {
+                await updateDoc(doc(db, "usuarios", usuarioActual.uid), { puntos: increment(20) });
+                document.getElementById('puntos-val').innerText = parseInt(document.getElementById('puntos-val').innerText) + 20;
+                alert("¡Correcto! +20");
+            } else { alert("Incorrecto"); }
+            document.getElementById('quiz-container').style.display = 'none';
+        };
         div.appendChild(b);
     });
-  }
+  };
 
-  async function responder(i) {
-    const item = preguntas[pActual];
-    const res = document.getElementById('resultado-quiz');
-    if (i === item.c) {
-        res.innerText = "¡CORRECTO! +20";
-        res.style.color = "#4caf50";
-        await updateDoc(doc(db, "usuarios", usuarioActual.uid), { puntos: increment(20) });
-        actualizarUI(20);
-    } else {
-        res.innerText = "INCORRECTO";
-        res.style.color = "#ff4500";
-    }
-    setTimeout(() => {
-        pActual++;
-        if (pActual < preguntas.length) { res.innerText = ""; mostrarPregunta(); }
-        else { 
-            document.getElementById('quiz-container').innerHTML = "<h3>¡Quiz terminado!</h3><p>Vuelve pronto por más.</p>"; 
-        }
-    }, 2000);
-  }
-
-  // --- LÓGICA DE CANJE ---
+  // --- CANJE ---
   window.solicitarCanje = async () => {
     const idFF = document.getElementById('id-freefire').value;
     const ptsMeta = parseInt(document.getElementById('recompensa').value);
     const ptsTengo = parseInt(document.getElementById('puntos-val').innerText);
-
-    if (idFF.length < 5) return alert("ID no válido");
-    if (ptsTengo < ptsMeta) return alert("No tienes puntos suficientes");
-
-    try {
-        await setDoc(doc(db, "solicitudes", `${usuarioActual.uid}_${Date.now()}`), {
-            nombre: usuarioActual.displayName,
-            idFF: idFF,
-            puntos: ptsMeta,
-            fecha: new Date().toLocaleString(),
-            estado: "pendiente"
-        });
-        await updateDoc(doc(db, "usuarios", usuarioActual.uid), { puntos: increment(-ptsMeta) });
-        document.getElementById('puntos-val').innerText = ptsTengo - ptsMeta;
-        alert("✅ Solicitud enviada con éxito.");
-    } catch (e) { alert("Error: " + e.message); }
+    if (idFF.length < 5 || ptsTengo < ptsMeta) return alert("Datos inválidos o puntos insuficientes");
+    await setDoc(doc(db, "solicitudes", `${usuarioActual.uid}_${Date.now()}`), {
+        nombre: usuarioActual.displayName, idFF, puntos: ptsMeta, fecha: new Date().toLocaleString()
+    });
+    await updateDoc(doc(db, "usuarios", usuarioActual.uid), { puntos: increment(-ptsMeta) });
+    document.getElementById('puntos-val').innerText = ptsTengo - ptsMeta;
+    alert("✅ Solicitud enviada.");
   };
 </script>
-
 </body>
 </html>
