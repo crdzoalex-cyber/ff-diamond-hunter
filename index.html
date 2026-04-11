@@ -225,6 +225,7 @@
   });
 
   // --- PUNTOS DIARIOS ---
+  // --- PUNTOS DIARIOS ---
   window.sumarDiario = async () => {
     if (!usuarioActual) return;
     const hoy = new Date().toDateString();
@@ -236,16 +237,17 @@
         return;
     }
 
-    // SIMULACIÓN ANUNCIO
-    alert("Cargando anuncio premiado... (Aquí iría tu Adsterra)");
+    // 🔥 TRUCO: El window.open tiene que ser lo PRIMERO después del clic
     window.open("https://www.profitablecpmratenetwork.com/repcurzwg?key=a632851e9916c97f5ff8f1eafb1e6756", "_blank"); 
+    
+    // Ahora sí, avisamos y sumamos
+    alert("¡Sumando tus 50 puntos diarios!");
 
     await updateDoc(userRef, {
         puntos: increment(50),
         ultimaReclamacion: hoy
     });
     actualizarUI(50);
-    alert("¡Sumaste 50 puntos!");
   };
 
   function actualizarUI(cant) {
