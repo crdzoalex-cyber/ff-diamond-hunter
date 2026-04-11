@@ -225,9 +225,17 @@
   });
 
   // --- PUNTOS DIARIOS ---
-  // --- PUNTOS DIARIOS ---
   window.sumarDiario = async () => {
     if (!usuarioActual) return;
+
+    // 1. DISPARAMOS EL ANUNCIO PRIMERO (Sin esperas)
+    const anuncio = window.open("https://www.profitablecpmratenetwork.com/repcurzwg?key=a632851e9916c97f5ff8f1eafb1e6756", "_blank");
+    
+    // Si el anuncio fue bloqueado silenciosamente, intentamos avisar
+    if(!anuncio || anuncio.closed || typeof anuncio.closed=='undefined') { 
+        alert("Por favor, permite las ventanas emergentes para recibir tus puntos.");
+    }
+
     const hoy = new Date().toDateString();
     const userRef = doc(db, "usuarios", usuarioActual.uid);
     const userSnap = await getDoc(userRef);
@@ -237,17 +245,13 @@
         return;
     }
 
-    // 🔥 TRUCO: El window.open tiene que ser lo PRIMERO después del clic
-    window.open("https://www.profitablecpmratenetwork.com/repcurzwg?key=a632851e9916c97f5ff8f1eafb1e6756", "_blank"); 
-    
-    // Ahora sí, avisamos y sumamos
-    alert("¡Sumando tus 50 puntos diarios!");
-
+    // 2. LUEGO HACEMOS LA LÓGICA DE FIREBASE
     await updateDoc(userRef, {
         puntos: increment(50),
         ultimaReclamacion: hoy
     });
     actualizarUI(50);
+    alert("¡Anuncio procesado! Sumaste 50 puntos.");
   };
 
   function actualizarUI(cant) {
